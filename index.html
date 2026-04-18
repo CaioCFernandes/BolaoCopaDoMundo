@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolão Copa do Mundo 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loading-screen" class="loading-screen">
+  <div class="loading-content">
+    <div class="loading-ball">⚽</div>
+    <div class="loading-text">BOLÃO <span>2026</span></div>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+  </div>
+</div>
+
+<!-- ===== AUTH PAGES ===== -->
+<div id="auth-page" class="page hidden">
+  <div class="auth-bg">
+    <div class="auth-bg-pattern"></div>
+    <div class="auth-shapes">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+    </div>
+  </div>
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="brand-icon">⚽</div>
+      <h1>BOLÃO <span>COPA 2026</span></h1>
+      <p>O bolão mais emocionante da sua galera</p>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" class="auth-card">
+      <h2>ENTRAR</h2>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </div>
+      <div id="login-error" class="error-msg hidden"></div>
+      <button class="btn-primary" id="btn-login">ENTRAR NO BOLÃO</button>
+      <p class="auth-switch">Ainda não tem conta? <a href="#" id="go-register">Cadastre-se</a></p>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form" class="auth-card hidden">
+      <h2>CADASTRO</h2>
+      <div class="form-group">
+        <label>Nome de exibição</label>
+        <input type="text" id="reg-name" placeholder="Como quer aparecer no ranking?" />
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="reg-email" placeholder="seu@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" />
+      </div>
+      <div id="register-error" class="error-msg hidden"></div>
+      <button class="btn-primary" id="btn-register">CRIAR CONTA</button>
+      <p class="auth-switch">Já tem conta? <a href="#" id="go-login">Fazer login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" class="hidden">
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-ball">⚽</span>
+      <span class="nav-title">BOLÃO <strong>2026</strong></span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="home">Início</a>
+      <a href="#" class="nav-link" data-page="jogos">Jogos</a>
+      <a href="#" class="nav-link" data-page="palpites">Meus Palpites</a>
+      <a href="#" class="nav-link" data-page="ranking">Ranking</a>
+      <a href="#" class="nav-link" id="nav-admin" data-page="admin" style="display:none">⚙ Admin</a>
+    </div>
+    <div class="nav-user">
+      <span id="nav-username"></span>
+      <button class="btn-logout" id="btn-logout">Sair</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu hidden" id="mobile-menu">
+    <a href="#" class="nav-link" data-page="home">🏠 Início</a>
+    <a href="#" class="nav-link" data-page="jogos">📅 Jogos</a>
+    <a href="#" class="nav-link" data-page="palpites">🎯 Meus Palpites</a>
+    <a href="#" class="nav-link" data-page="ranking">🏆 Ranking</a>
+    <a href="#" class="nav-link hidden" id="mobile-nav-admin" data-page="admin">⚙ Admin</a>
+  </div>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div id="page-home" class="page-content">
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-pattern"></div>
+        <div class="hero-flags"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">COPA DO MUNDO</div>
+        <h1 class="hero-title">BOLÃO<br/><span>2026</span></h1>
+        <p class="hero-sub">Faça seus palpites, torça pelos seus times<br/>e dispute com os amigos!</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('palpites')">🎯 Fazer Palpites</button>
+          <button class="btn-secondary" onclick="showPage('ranking')">🏆 Ver Ranking</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-num" id="stat-participantes">-</span>
+        <span class="stat-label">Participantes</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-jogos">-</span>
+        <span class="stat-label">Jogos</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-palpites">-</span>
+        <span class="stat-label">Palpites</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="stat-meus-pts">-</span>
+        <span class="stat-label">Meus Pontos</span>
+      </div>
+    </section>
+
+    <!-- Regras -->
+    <section class="rules-section" id="rules-section">
+      <div class="section-header">
+        <h2>📋 REGRAS DO BOLÃO</h2>
+      </div>
+      <div id="rules-content" class="rules-content">
+        <div class="rules-empty">Nenhuma regra definida ainda. Aguarde o administrador.</div>
+      </div>
+    </section>
+
+    <!-- Próximos jogos home -->
+    <section class="home-games">
+      <div class="section-header">
+        <h2>⏰ PRÓXIMOS JOGOS</h2>
+        <a href="#" onclick="showPage('jogos')" class="ver-todos">Ver todos →</a>
+      </div>
+      <div id="home-games-list" class="games-mini-list">
+        <div class="loading-games">Carregando jogos...</div>
+      </div>
+    </section>
+
+    <!-- Top Ranking Home -->
+    <section class="home-ranking">
+      <div class="section-header">
+        <h2>🏆 TOP RANKING</h2>
+        <a href="#" onclick="showPage('ranking')" class="ver-todos">Ver completo →</a>
+      </div>
+      <div id="home-ranking-list" class="ranking-mini-list">
+        <div class="loading-games">Carregando ranking...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== JOGOS PAGE ===== -->
+  <div id="page-jogos" class="page-content hidden">
+    <div class="page-header">
+      <h1>📅 JOGOS DA COPA</h1>
+      <p>Acompanhe todos os jogos e resultados</p>
+    </div>
+    <div class="filter-tabs" id="filter-tabs">
+      <button class="filter-tab active" data-filter="todos">Todos</button>
+      <button class="filter-tab" data-filter="pendente">Aguardando</button>
+      <button class="filter-tab" data-filter="encerrado">Encerrados</button>
+    </div>
+    <div id="jogos-list" class="jogos-list">
+      <div class="loading-games">Carregando jogos...</div>
+    </div>
+  </div>
+
+  <!-- ===== PALPITES PAGE ===== -->
+  <div id="page-palpites" class="page-content hidden">
+    <div class="page-header">
+      <h1>🎯 MEUS PALPITES</h1>
+      <p>Dê seus palpites antes de cada jogo começar</p>
+    </div>
+    <div id="palpites-list" class="jogos-list">
+      <div class="loading-games">Carregando...</div>
+    </div>
+  </div>
+
+  <!-- ===== RANKING PAGE ===== -->
+  <div id="page-ranking" class="page-content hidden">
+    <div class="page-header">
+      <h1>🏆 RANKING</h1>
+      <p>Quem está na liderança do bolão?</p>
+    </div>
+    <div id="ranking-list" class="ranking-list">
+      <div class="loading-games">Carregando ranking...</div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN PAGE ===== -->
+  <div id="page-admin" class="page-content hidden">
+    <div class="page-header">
+      <h1>⚙ PAINEL ADMIN</h1>
+      <p>Gerencie o bolão, jogos e resultados</p>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="regras">📋 Regras</button>
+      <button class="admin-tab" data-tab="jogos">⚽ Jogos</button>
+      <button class="admin-tab" data-tab="resultados">✅ Resultados</button>
+      <button class="admin-tab" data-tab="usuarios">👥 Usuários</button>
+    </div>
+
+    <!-- REGRAS TAB -->
+    <div class="admin-panel" id="tab-regras">
+      <h3>Regras do Bolão</h3>
+      <p class="tab-desc">Configure as regras e sistema de pontuação exibidos para todos.</p>
+      <div class="form-group">
+        <label>Pontos por acerto exato (placar exato)</label>
+        <input type="number" id="pts-exato" value="10" min="0" />
+      </div>
+      <div class="form-group">
+        <label>Pontos por acerto de vencedor</label>
+        <input type="number" id="pts-vencedor" value="5" min="0" />
+      </div>
+      <div class="form-group">
+        <label>Pontos por empate acertado (sem placar exato)</label>
+        <input type="number" id="pts-empate" value="5" min="0" />
+      </div>
+      <div class="form-group">
+        <label>Descrição das regras (texto livre)</label>
+        <textarea id="regras-texto" rows="8" placeholder="Descreva as regras do bolão para os participantes..."></textarea>
+      </div>
+      <button class="btn-primary" id="btn-salvar-regras">💾 Salvar Regras</button>
+      <div id="regras-msg" class="success-msg hidden"></div>
+    </div>
+
+    <!-- JOGOS TAB -->
+    <div class="admin-panel hidden" id="tab-jogos">
+      <h3>Adicionar Jogo</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Time Casa</label>
+          <input type="text" id="jogo-casa" placeholder="Ex: Brasil" />
+        </div>
+        <div class="form-group">
+          <label>Time Visitante</label>
+          <input type="text" id="jogo-visitante" placeholder="Ex: Argentina" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data e Hora</label>
+          <input type="datetime-local" id="jogo-data" />
+        </div>
+        <div class="form-group">
+          <label>Fase</label>
+          <select id="jogo-fase">
+            <option value="Grupos">Fase de Grupos</option>
+            <option value="Oitavas">Oitavas de Final</option>
+            <option value="Quartas">Quartas de Final</option>
+            <option value="Semifinal">Semifinal</option>
+            <option value="Terceiro">3º Lugar</option>
+            <option value="Final">Final</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Grupo (opcional)</label>
+        <input type="text" id="jogo-grupo" placeholder="Ex: Grupo A" />
+      </div>
+      <button class="btn-primary" id="btn-add-jogo">➕ Adicionar Jogo</button>
+      <div id="jogo-msg" class="success-msg hidden"></div>
+
+      <h3 style="margin-top:2rem">Jogos Cadastrados</h3>
+      <div id="admin-jogos-list" class="admin-list">Carregando...</div>
+    </div>
+
+    <!-- RESULTADOS TAB -->
+    <div class="admin-panel hidden" id="tab-resultados">
+      <h3>Lançar Resultado</h3>
+      <p class="tab-desc">Selecione um jogo e informe o placar final. Os pontos serão calculados automaticamente.</p>
+      <div class="form-group">
+        <label>Selecionar Jogo</label>
+        <select id="resultado-jogo">
+          <option value="">-- Selecione o jogo --</option>
+        </select>
+      </div>
+      <div class="form-row" id="resultado-form-row" style="display:none">
+        <div class="form-group">
+          <label id="resultado-casa-label">Gols Time Casa</label>
+          <input type="number" id="resultado-casa" min="0" value="0" />
+        </div>
+        <div class="form-group">
+          <label id="resultado-visitante-label">Gols Time Visitante</label>
+          <input type="number" id="resultado-visitante" min="0" value="0" />
+        </div>
+      </div>
+      <button class="btn-primary hidden" id="btn-resultado">✅ Salvar Resultado e Pontuar</button>
+      <div id="resultado-msg" class="success-msg hidden"></div>
+    </div>
+
+    <!-- USUARIOS TAB -->
+    <div class="admin-panel hidden" id="tab-usuarios">
+      <h3>Usuários Cadastrados</h3>
+      <div id="admin-usuarios-list" class="admin-list">Carregando...</div>
+    </div>
+  </div>
+
+</div><!-- end #app -->
+
+<!-- MODAL PALPITE -->
+<div id="modal-palpite" class="modal hidden">
+  <div class="modal-overlay" id="modal-overlay"></div>
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🎯 SEU PALPITE</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-game-info">
+      <span id="modal-casa" class="modal-team"></span>
+      <span class="modal-vs">VS</span>
+      <span id="modal-visitante" class="modal-team"></span>
+    </div>
+    <div class="modal-inputs">
+      <input type="number" id="palpite-casa" min="0" value="0" class="palpite-input" />
+      <span class="modal-x">✕</span>
+      <input type="number" id="palpite-visitante" min="0" value="0" class="palpite-input" />
+    </div>
+    <button class="btn-primary" id="btn-salvar-palpite">💾 Salvar Palpite</button>
+    <div id="palpite-msg" class="success-msg hidden"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
